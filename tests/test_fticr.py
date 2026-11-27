@@ -2,6 +2,7 @@
 Unit tests for MALDI-FTICR fine isotopic preservation and multi-scan co-addition.
 """
 
+import os
 import numpy as np
 import pytest
 
@@ -73,7 +74,7 @@ def test_bruker_d_reader_on_real_data():
     from pathlib import Path
     from zoomzmrt.fticr_reader import parse_bruker_fticr_d
 
-    test_d = Path(r"C:\Users\matth\Documents\parquet_master\_staging\zenodo_13151059\Plate 27 Acid TFA MALDI FTICR\Piage Plate 27 Acid TFA MALDI FTICR\06102022-Pauline\1.d")
+    test_d = Path(os.path.join((os.environ.get("PARQUET_MASTER") or os.path.join(os.path.expanduser("~"), "Documents", "parquet_master")), r"_staging\zenodo_13151059\Plate 27 Acid TFA MALDI FTICR\Piage Plate 27 Acid TFA MALDI FTICR\06102022-Pauline\1.d"))
     if not test_d.exists():
         pytest.skip("Test Bruker .d directory not found")
 
